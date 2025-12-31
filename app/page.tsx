@@ -49,8 +49,6 @@ const GeminiChatbot = () => {
   const [input, setInput] = useState('');
   const [webSearch, setWebSearch] = useState(false);
   const [selectedModel, setSelectedModel] = useState('Gemini 2.5 Flash');
-  const [conversations, setConversations] = useState<ConversationData[]>([]);
-  const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
   const { messages, sendMessage, status, regenerate } = useChat();
 
   const handleSubmit = (message: PromptInputMessage) => {

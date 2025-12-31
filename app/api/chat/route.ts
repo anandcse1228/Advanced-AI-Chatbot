@@ -1,4 +1,4 @@
-import { streamText, UIMessage, convertToModelMessages } from 'ai';
+import { streamText, UIMessage, convertToModelMessages, isTextUIPart } from 'ai';
 import { google } from '@ai-sdk/google';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import { google as googleapis } from 'googleapis';
@@ -62,8 +62,12 @@ export async function POST(req: Request) {
     // Check if web search is enabled and perform search on the last user message
     const lastMessage = messages[messages.length - 1];
     let searchResults = '';
-    if (webSearch && lastMessage.role === 'user' && typeof lastMessage.content === 'string') {
-      searchResults = await performWebSearch(lastMessage.content);
+    if (webSearch && lastMessage.role === 'user') {
+      // Extract text content from the last message parts
+      const textPart = lastMessage.parts.find(isTextUIPart);
+      if (textPart && typeof textPart.text === 'string') {
+        searchResults = await performWebSearch(textPart.text);
+      }
     }
 
     // Prepare messages with search results if available
@@ -71,7 +75,11 @@ export async function POST(req: Request) {
     if (searchResults) {
       processedMessages = [
         ...messages,
-        { role: 'system', content: searchResults } as UIMessage
+        {
+          id: 'system-search-' + Date.now(),
+          role: 'system',
+          parts: [{ type: 'text', text: searchResults }]
+        } as UIMessage
       ];
     }
 
