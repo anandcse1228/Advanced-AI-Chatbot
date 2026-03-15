@@ -1,25 +1,20 @@
-# AI Chatbot with Gemini 2.5 Flash
+# Advanced AI Chatbot with OpenRouter Models + Gemini Fallback, Web Search &amp; Node Flows
 
-A modern, responsive AI chatbot built with Next.js, React, and the AI SDK, powered by Google's Gemini 2.5 Flash model. This project demonstrates real-time streaming AI responses, advanced UI components, and mobile-first design principles.
-=======
-# AI Chatbot with Gemini 2.5 Flash
+A modern, responsive AI chatbot with **OpenRouter model support** (100+ LLMs), Gemini fallback, Google web search, node/graph flows (xyFlow), and advanced AI UI elements. Built with Next.js 16, React 19, AI SDK 6. Mobile-first glassmorphism design.
 
-A modern, responsive AI chatbot built with Next.js, React, and the AI SDK, powered by Google's Gemini 2.5 Flash model. This project demonstrates real-time streaming AI responses, advanced UI components, and mobile-first design principles.
-=======
-# AI Chatbot with Gemini 2.5 Flash
-
-A modern, responsive AI chatbot built with Next.js, React, and the AI SDK, powered by Google's Gemini 2.5 Flash model. This project demonstrates real-time streaming AI responses, advanced UI components, and mobile-first design principles.
->>>>>>> 9f665d2 (Update README with detailed project documentation)
- 🚀 Features
+## 🚀 Features
 
 ### Core Functionality
+
 - **Real-time Streaming**: Instant AI responses streamed from Gemini 2.5 Flash
-- **Multi-modal Input**: Support for text messages and file attachments
-- **Conversation Management**: Create, manage, and switch between multiple conversations
-- **Source Citations**: Display sources and reasoning for AI responses
-- **Retry & Copy**: Easy retry failed messages and copy responses
+- **Model Selector**: Switch 100+ OpenRouter models or Gemini via dropdown
+- **Web Search**: Auto Google search on user queries (top 5 results)
+- **Node Flows**: Visual graphs w/ nodes, edges, panels (xyflow)
+- **Rich AI UI**: Chain-of-thought, artifacts, tools, citations, code blocks
+- **Voice & Retry**: Speech input + copy/retry
 
 ### User Experience
+
 - **Responsive Design**: Mobile-first approach with adaptive layouts
 - **Voice Input**: Integrated voice-to-text functionality for mobile devices
 - **Smooth Animations**: Framer Motion-powered transitions and interactions
@@ -28,6 +23,7 @@ A modern, responsive AI chatbot built with Next.js, React, and the AI SDK, power
 - **Welcome Messages**: Contextual greetings for new conversations
 
 ### Technical Highlights
+
 - **Streaming API**: Efficient backend-to-frontend data streaming
 - **Component Architecture**: Modular, reusable React components
 - **TypeScript**: Full type safety throughout the application
@@ -37,6 +33,7 @@ A modern, responsive AI chatbot built with Next.js, React, and the AI SDK, power
 ## 🛠️ Tech Stack
 
 ### Frontend
+
 - **Next.js 16.1.1**: React framework with App Router
 - **React 19.2.3**: UI library with modern hooks
 - **TypeScript**: Type-safe JavaScript
@@ -46,11 +43,15 @@ A modern, responsive AI chatbot built with Next.js, React, and the AI SDK, power
 - **Lucide Icons**: Beautiful, consistent icon set
 
 ### Backend & AI
-- **AI SDK**: Vercel's AI SDK for seamless AI integration
-- **Google AI SDK**: Direct integration with Gemini models
-- **Node.js**: Server-side runtime
+
+- **AI SDK 6**: Streaming/text/rag w/ sources/reasoning
+- **OpenRouter**: 100+ models via OpenAI-compatible API (openrouter.ai)
+- **Google Gemini 2.5 Flash**: Fallback + Custom Search for web results
+- **@xyflow/react**: Node/graph workflows & AI elements
+- **Next.js API**: /api/chat/route.ts w/ model switching
 
 ### Development Tools
+
 - **ESLint**: Code linting and formatting
 - **PostCSS**: CSS processing
 - **TypeScript Compiler**: Type checking
@@ -59,17 +60,18 @@ A modern, responsive AI chatbot built with Next.js, React, and the AI SDK, power
 
 - Node.js (v18 or higher)
 - npm or yarn package manager
-- Google Gemini API key (free tier available)
+- API keys (OpenRouter recommended, Google Search required for web search)
 
 ## ⚡ Quick Start
 
 ### 1. Clone the Repository
-```bash
-git clone https://github.com/anandcse1228/My-AI-Chatbot.git
-cd My-AI-Chatbot
-```
+
+# Ready in c:/Users/HP/OneDrive/Desktop/ai-chatbot/
+
+# (Or your project dir)
 
 ### 2. Install Dependencies
+
 ```bash
 npm install
 # or
@@ -77,14 +79,25 @@ yarn install
 ```
 
 ### 3. Environment Setup
+
 Create a `.env.local` file in the root directory:
+
 ```env
-AI_API_KEY=your_gemini_api_key_here
+OPENROUTER_API_KEY=sk-or-...  # From https://openrouter.ai/keys (pay-as-you-go/free credits)
+GOOGLE_SEARCH_API_KEY=...     # Google Custom Search JSON API
+GOOGLE_SEARCH_CX=...          # Programmable Search Engine ID
+# Optional Gemini fallback:
+GOOGLE_GENERATIVE_AI_API_KEY=...
 ```
 
-Get your API key from [Google AI Studio](https://makersuite.google.com/app/apikey).
+**Keys:**
+
+- [OpenRouter](https://openrouter.ai/keys)
+- [Google Custom Search](https://programmablesearchengine.google.com) (enable API)
+- [Gemini](https://aistudio.google.com/app/apikey)
 
 ### 4. Run the Development Server
+
 ```bash
 npm run dev
 # or
@@ -92,12 +105,13 @@ yarn dev
 ```
 
 ### 5. Open in Browser
+
 Navigate to [http://localhost:3000](http://localhost:3000) and start chatting!
 
 ## 📁 Project Structure
 
 ```
-My-AI-Chatbot/
+ai-chatbot/
 ├── app/                    # Next.js App Router
 │   ├── api/chat/          # Chat API endpoint
 │   ├── globals.css        # Global styles
@@ -115,12 +129,15 @@ My-AI-Chatbot/
 ## 🎯 Key Components
 
 ### ChatLayout
+
 Responsive layout component with mobile drawer functionality.
 
 ### VoiceInputButton
+
 Voice-to-text input with mobile-optimized UX.
 
 ### AI Elements
+
 - **Message**: Handles text, sources, and reasoning display
 - **Conversation**: Manages chat history and state
 - **Loader**: Loading states and animations
@@ -136,6 +153,7 @@ Voice-to-text input with mobile-optimized UX.
 ## 📱 Mobile Responsiveness
 
 The app is fully responsive with:
+
 - Hidden sidebars on mobile (≤640px)
 - Slide-in drawers for navigation
 - Full-screen chat interface
@@ -153,12 +171,15 @@ The app is fully responsive with:
 ## 🚀 Deployment
 
 ### Vercel (Recommended)
+
 1. Connect your GitHub repo to Vercel
-2. Add `AI_API_KEY` environment variable
+2. Add env vars: OPENROUTER_API_KEY, GOOGLE_SEARCH_API_KEY, GOOGLE_SEARCH_CX
 3. Deploy automatically on push
 
 ### Other Platforms
+
 The app can be deployed to any platform supporting Next.js:
+
 - Netlify
 - Railway
 - Self-hosted with Docker
@@ -166,6 +187,7 @@ The app can be deployed to any platform supporting Next.js:
 ## 🤝 Contributing
 
 This is a learning project, but contributions are welcome! Areas for improvement:
+
 - Additional AI model support
 - Enhanced conversation persistence
 - Advanced file upload handling
@@ -174,6 +196,7 @@ This is a learning project, but contributions are welcome! Areas for improvement
 ## 📚 Learning Outcomes
 
 Through building this project, I explored:
+
 - Real-time data streaming in web applications
 - Advanced React patterns and hooks
 - Mobile-first responsive design
@@ -194,5 +217,4 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-Built with ❤️ using Next.js, React, and Gemini AI
-
+Built with ❤️ using Next.js, React, AI SDK, OpenRouter & Gemini
